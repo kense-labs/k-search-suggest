@@ -1,6 +1,6 @@
 # k-search-suggest
 
-K0714 · 搜索建议 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0714 · 搜索建议 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 搜索建议权重排序器，筛选大于等于最低权重的候选词项，按权重降序(同权按词项号升序)返回首选建议。
 
@@ -11,7 +11,7 @@ K0714 · 搜索建议 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import search_suggest;`：
 
 ```sh
-k add kense-labs/k-search-suggest --version "^0.1.0"
+k add kense-labs/k-search-suggest --version "^0.1.1"
 k lock
 k audit
 ```
