@@ -1,7 +1,7 @@
 namespace search_suggest;
 
 import std;
-import .internal.core;
+import .internal.search_suggest_core;
 
 struct SuggestRank {
     ok:         bool = false,
@@ -17,7 +17,7 @@ fn suggest_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn rank_terms(ids: const i64[:], weights: const i64[:], count: i64, min_weight: i64) -> SuggestRank {
-    if count <= 0 || count > ids.len || count > weights.len || min_weight < 0 || !core::valid_weights(weights, count) {
+    if count <= 0 || count > ids.len || count > weights.len || min_weight < 0 || !search_suggest_core::valid_weights(weights, count) {
         return SuggestRank { ok: false, rc: 1, qualified: 0, top_id: -1, top_weight: 0 };
     }
     var qual:    i64 = 0;

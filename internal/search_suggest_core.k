@@ -1,4 +1,4 @@
-namespace core;
+namespace search_suggest_core;
 
 import std;
 
