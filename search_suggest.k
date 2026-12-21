@@ -11,12 +11,12 @@ struct SuggestRank {
     top_weight: i64  = 0,
 }
 
-fn suggest_diagnostic(rc: i64) -> const u8[:] {
+inline fn suggest_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid candidate count or negative term weight";
 }
 
-fn rank_terms(ids: const i64[:], weights: const i64[:], count: i64, min_weight: i64) -> SuggestRank {
+inline fn rank_terms(ids: const i64[:], weights: const i64[:], count: i64, min_weight: i64) -> SuggestRank {
     if count <= 0 || count > ids.len || count > weights.len || min_weight < 0 || !search_suggest_core::valid_weights(weights, count) {
         return SuggestRank { ok: false, rc: 1, qualified: 0, top_id: -1, top_weight: 0 };
     }
